@@ -2,6 +2,16 @@
 
 Local-first personal training tracker for a hybrid strength + CrossFit routine.
 
+## Open ForgeTrack on your phone
+
+**[Launch ForgeTrack](https://clementlh.github.io/forge-track/)**
+
+Open this link from your phone's browser. To install it like an app:
+- **Android (Chrome):** open the link, then use the browser menu and choose **Install app** or **Add to Home screen**.
+- **iPhone (Safari):** open the link, tap **Share**, then **Add to Home Screen**.
+
+Your training data stays in the browser on the device where you enter it. It is not automatically synchronized between your phone and computer; use the app's backup/export and restore/import features to transfer it.
+
 ## Requirements
 - Node.js 20.19+ or 22.12+ (LTS recommended)
 - npm (included with Node.js)
