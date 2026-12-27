@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { registerSW } from "virtual:pwa-register";
 import type { ChangeEvent } from "react";
 import {
-  Activity, CalendarDays, ChartNoAxesColumnIncreasing, ChevronRight, MoreHorizontal,
+  Activity, CalendarDays, ChartNoAxesColumnIncreasing, ChevronRight, MoreHorizontal, RefreshCw, CheckCircle2, AlertCircle, WifiOff,
   Dumbbell, Flame, Home, Trophy, Waves, History, Scale, Download, Upload, ClipboardList, MessageCircle
 } from "lucide-react";
 import { getTodayProgramDay, loadProgram, saveProgram, type TrainingDay } from "./domain/program";
@@ -46,6 +47,7 @@ export default function App() {
   const today = programDays.find((item) => item.id === defaultToday.id) ?? defaultToday;
   const [tab, setTab] = useState<Tab>("home");
   const [moreOpen, setMoreOpen] = useState(false);
+  const [updateStatus, setUpdateStatus] = useState<"checking" | "current" | "updated" | "offline" | "error">("checking");
   const [day, setDay] = useState<TrainingDay>(() => programDays.find((item) => item.id === defaultToday.id) ?? defaultToday);
   const [exercises, setExercises] = useState<LoggedExercise[]>(() => createExercisesForDay(programDays.find((item) => item.id === defaultToday.id) ?? defaultToday));
   const [notes, setNotes] = useState("");
@@ -90,6 +92,61 @@ export default function App() {
   const [maxDate, setMaxDate] = useState(new Date().toISOString().slice(0, 10));
   const [maxNote, setMaxNote] = useState("");
   const [recentWorkouts, setRecentWorkouts] = useState<StoredWorkout[]>([]);
+
+  useEffect(() => {
+    let interval: number | undefined;
+    let disposed = false;
+    const markCurrent = (): void => {
+      if (!disposed) setUpdateStatus("current");
+    };
+    const unregister = registerSW({
+      immediate: true,
+      onRegisteredSW: (_swUrl, registration) => {
+        if (!registration) {
+          markCurrent();
+          return;
+        }
+        const checkForUpdate = async (): Promise<void> => {
+          if (!navigator.onLine) {
+            if (!disposed) setUpdateStatus("offline");
+            return;
+          }
+          if (!disposed) setUpdateStatus("checking");
+          try {
+            await registration.update();
+            markCurrent();
+          } catch {
+            if (!disposed) setUpdateStatus("error");
+          }
+        };
+        void checkForUpdate();
+        interval = window.setInterval(() => void checkForUpdate(), 5 * 60 * 1000);
+      },
+      onRegisterError: () => {
+        if (!disposed) setUpdateStatus("error");
+      }
+    });
+    const onControllerChange = (): void => {
+      if (!disposed) setUpdateStatus("updated");
+    };
+    const onOnline = (): void => {
+      if (!disposed) setUpdateStatus("checking");
+    };
+    const onOffline = (): void => {
+      if (!disposed) setUpdateStatus("offline");
+    };
+    navigator.serviceWorker?.addEventListener("controllerchange", onControllerChange);
+    window.addEventListener("online", onOnline);
+    window.addEventListener("offline", onOffline);
+    return () => {
+      disposed = true;
+      if (interval !== undefined) window.clearInterval(interval);
+      navigator.serviceWorker?.removeEventListener("controllerchange", onControllerChange);
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
+      unregister?.();
+    };
+  }, []);
 
   useEffect(() => {
     const loadLocalData = async () => {
@@ -385,7 +442,16 @@ export default function App() {
     <main className="main-content">
       <header className="topbar">
         <div className="mobile-brand"><span className="brand-mark"><Flame size={19}/></span>FORGETRACK</div>
-        <span className="local-tag">● LOCAL</span>
+        <div className="topbar-status">
+          <span className="local-tag">● LOCAL</span>
+          <span className={"update-status update-" + updateStatus}>
+            {updateStatus === "checking" ? <><RefreshCw size={13} className="update-spin"/> Vérification…</> :
+             updateStatus === "updated" ? <><CheckCircle2 size={13}/> Mise à jour appliquée</> :
+             updateStatus === "offline" ? <><WifiOff size={13}/> Hors ligne</> :
+             updateStatus === "error" ? <><AlertCircle size={13}/> Vérification impossible</> :
+             <><CheckCircle2 size={13}/> Application à jour</>}
+          </span>
+        </div>
       </header>
 
       {tab === "home" && <section className="page">
