@@ -50,6 +50,7 @@ export function TrainingPage(props: TrainingPageProps) {
           <div><div className="eyebrow">{day.weekday} · PROGRAMME PERSONNALISÉ</div><h2>{day.title}</h2><p>{day.focus}</p></div>
           {exercises.length > 0 && <div className="set-counter">{completedSets}<span>/{totalSets} séries</span></div>}
         </div>
+        {day.category === "strength" && exercises.length > 0 && <p className="training-entry-tip">Pour chaque série : saisis la charge et les répétitions, ajoute le RIR si tu le connais, puis coche la série terminée. Le RIR reste facultatif.</p>}
         {day.category !== "rest" && <div className="set-progress-track"><span style={{ width: (totalSets ? completedSets / totalSets * 100 : 0) + "%" }} /></div>}
         {day.category === "rest" ? (
           <div className="rest-day-card"><Flame size={25} /><h3>Journée de récupération</h3><p>Aucune séance programmée aujourd’hui. Tu peux consulter les autres jours du programme ou simplement profiter de ta récupération.</p><button className="secondary-button" onClick={onOpenPlanning}>Consulter la semaine</button></div>
