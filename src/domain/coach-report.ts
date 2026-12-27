@@ -33,9 +33,9 @@ export function buildCoachReport(
     .filter((workout) => new Date(workout.completedAt).getTime() >= fromDate.getTime())
     .slice()
     .sort((left, right) => left.completedAt.localeCompare(right.completedAt));
-  const crossfitSessions = selectedWorkouts.filter((workout) =>
-    workout.programDayId === "tuesday-crossfit" || workout.programDayId === "thursday-crossfit"
-  ).length;
+  // Classify from the recorded session content, not the programme slot:
+  // users can move sessions, and a WOD remains CrossFit wherever it was logged.
+  const crossfitSessions = selectedWorkouts.filter((workout) => workout.wod !== undefined).length;
   const completedSets = selectedWorkouts.flatMap((workout) => workout.exercises)
     .flatMap((exercise) => exercise.sets)
     .filter((set) => set.completed);
