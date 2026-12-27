@@ -322,3 +322,28 @@
 .toast{overflow:hidden;padding-bottom:16px}
 .toast-timer{position:absolute;left:0;bottom:0;height:3px;width:100%;background:currentColor;opacity:.28;transform-origin:left;animation:toast-countdown linear forwards}
 @keyframes toast-countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+
+/* First-use guidance and mobile-friendly training controls */
+.quick-start{margin:22px 0 30px;border:1px solid var(--line);border-radius:11px;background:var(--panel);overflow:hidden}
+.quick-start summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;cursor:pointer;list-style:none}
+.quick-start summary::-webkit-details-marker{display:none}
+.quick-start summary>span{display:grid;gap:4px}
+.quick-start summary b{font:600 14px 'Space Grotesk';color:#eef2ed}
+.quick-start summary small{font-size:10px;color:var(--muted)}
+.quick-start[open] summary>svg{transform:rotate(90deg)}
+.quick-start-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;padding:0 16px 14px}
+.quick-start-content article{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.quick-start-content article>span{font:600 12px 'Space Grotesk';color:var(--accent)}
+.quick-start-content article b{font-size:11px}
+.quick-start-content article p{margin:5px 0;font-size:10px;line-height:1.5}
+.text-action{display:inline-flex;align-items:center;gap:3px;padding:4px 0;border:0;background:transparent;color:var(--accent);font-size:10px;font-weight:700}
+.training-entry-tip{margin:12px 0;padding:10px 12px;border-left:3px solid var(--accent);border-radius:0 7px 7px 0;background:#202820;color:#c3cec1;font-size:11px;line-height:1.55}
+@media(max-width:650px){
+ .quick-start-content{grid-template-columns:1fr}
+ .set-row input,.wod-fields input,.wod-fields select{min-height:44px;font-size:16px}
+ .set-check{min-height:44px;height:44px}
+ .set-row{margin:5px 0;padding:7px 4px}
+ .add-set-button,.rest-start-button{min-height:40px}
+ .wod-muscles label,.pain-flag{min-height:42px}
+}
