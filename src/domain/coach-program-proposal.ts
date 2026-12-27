@@ -53,7 +53,7 @@ export function parseCoachProgramProposal(value: unknown, currentProgram: readon
   if (new Set(proposedIds).size !== proposedIds.length ||
       proposedIds.some((id, index) => id !== currentIds[index]) ||
       proposed.some((day, index) => day.weekday !== currentProgram[index].weekday)) {
-    throw new Error("La proposition doit conserver les sept journées, leur ordre et leurs jours. Les déplacements de séances restent à valider dans le programme.");
+    throw new Error("La proposition doit conserver les sept journées dans le même ordre et leurs jours. Les déplacements de séances restent à valider dans le programme.");
   }
 
   return {
