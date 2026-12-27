@@ -316,3 +316,9 @@
 }
 
 .topbar-status{display:flex;align-items:center;gap:14px}.update-status{display:inline-flex;align-items:center;gap:6px;color:#aab7a8;font-size:10px;white-space:nowrap}.update-current,.update-updated{color:var(--accent)}.update-offline{color:#d5b879}.update-error{color:#e6a18f}.update-spin{animation:forge-spin .9s linear infinite}@media(max-width:650px){.topbar-status{gap:8px}.update-status{font-size:9px}.local-tag{font-size:8px}}
+
+
+/* Toasts dismiss automatically; the timer gives a subtle visual cue. */
+.toast{overflow:hidden;padding-bottom:16px}
+.toast-timer{position:absolute;left:0;bottom:0;height:3px;width:100%;background:currentColor;opacity:.28;transform-origin:left;animation:toast-countdown linear forwards}
+@keyframes toast-countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
