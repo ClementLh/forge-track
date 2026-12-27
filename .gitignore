@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+coverage/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local test and browser artifacts
+playwright-report/
+test-results/
+
+# Personal data and backups
+*.personal.json
+*.workout-backup.json
+forge-track-backup/
