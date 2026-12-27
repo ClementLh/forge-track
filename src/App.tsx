@@ -99,7 +99,7 @@ export default function App() {
     const markCurrent = (): void => {
       if (!disposed) setUpdateStatus("current");
     };
-    const unregister = registerSW({
+    registerSW({
       immediate: true,
       onRegisteredSW: (_swUrl, registration) => {
         if (!registration) {
@@ -144,7 +144,6 @@ export default function App() {
       navigator.serviceWorker?.removeEventListener("controllerchange", onControllerChange);
       window.removeEventListener("online", onOnline);
       window.removeEventListener("offline", onOffline);
-      unregister?.();
     };
   }, []);
 
