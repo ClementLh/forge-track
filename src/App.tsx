@@ -464,6 +464,15 @@ export default function App() {
           <button className="primary-button" onClick={() => hasActiveDraft ? setTab("training") : homeDay.category === "rest" ? setTab("calendar") : start(homeDay)}>{hasActiveDraft ? "Reprendre ma séance" : homeDay.category === "rest" ? "Voir mon planning" : "Démarrer ma séance"} <ChevronRight size={17}/></button>
           <Dumbbell className="hero-dumbbell" size={105}/>
         </div>
+        <details className="quick-start">
+          <summary><span><b>Premiers pas</b><small>Les 4 repères pour bien démarrer</small></span><ChevronRight size={18}/></summary>
+          <div className="quick-start-content">
+            <article><span>01</span><div><b>Configure ton programme</b><p>Vérifie les 7 jours, les types de séances et les exercices prévus.</p><button className="text-action" onClick={() => setTab("planning")}>Ouvrir Programme <ChevronRight size={14}/></button></div></article>
+            <article><span>02</span><div><b>Enregistre tes références</b><p>Ajoute quelques performances récentes pour obtenir des charges cibles indicatives.</p><button className="text-action" onClick={() => setTab("progress")}>Ouvrir Progression <ChevronRight size={14}/></button></div></article>
+            <article><span>03</span><div><b>Consigne chaque entraînement</b><p>Valide tes séries et enregistre la séance ; pour le CrossFit, renseigne le WOD et ton ressenti.</p><button className="text-action" onClick={() => setTab("training")}>Ouvrir Séance <ChevronRight size={14}/></button></div></article>
+            <article><span>04</span><div><b>Suis tes tendances et protège tes données</b><p>Consulte l'historique, ajoute tes mensurations et exporte régulièrement une sauvegarde.</p><button className="text-action" onClick={() => setTab("history")}>Ouvrir Historique <ChevronRight size={14}/></button></div></article>
+          </div>
+        </details>
         <div className="section-title"><div className="eyebrow">VUE D'ENSEMBLE</div><h2>Ton activité</h2></div>
         <div className="stats-grid">
           <div className="stat-card"><Activity/><small>SÉANCES ENREGISTRÉES</small><strong>{count}</strong></div>
