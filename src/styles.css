@@ -297,3 +297,20 @@
 @media(max-width:650px){.mobile-nav{grid-template-columns:repeat(8,minmax(0,1fr));gap:0}.mobile-nav button{min-width:0;font-size:6.5px}.mobile-nav button span{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mobile-nav svg{width:16px;height:16px}}
 
 .proposal-comparison>div>p{margin:0;color:#9aa69b;font-size:9px;line-height:1.45}
+
+
+/* Mobile navigation: keep primary actions readable and move secondary pages into Plus */
+@media(max-width:650px){
+  .mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));min-height:70px}
+  .mobile-nav button{min-width:0;gap:4px;font-size:10px;line-height:1.15}
+  .mobile-nav button span{font-size:10px}
+  .mobile-nav svg{width:21px;height:21px}
+  .mobile-more-menu{position:fixed;right:10px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:repeat(2,minmax(125px,1fr));gap:6px;padding:9px;border:1px solid var(--line);border-radius:12px;background:#1a211b;box-shadow:0 12px 35px #000b}
+  .mobile-more-menu button{display:flex;align-items:center;gap:9px;min-height:44px;padding:9px 11px;border:1px solid #354136;border-radius:8px;background:#222b23;color:#e3eadf;font-size:12px;text-align:left}
+  .mobile-more-menu button.selected{border-color:var(--accent);color:var(--accent)}
+  .empty-program{display:grid;justify-items:center;gap:10px;padding:30px 18px;text-align:center;color:#aab5aa}
+  .empty-program>svg{color:var(--accent)}
+  .empty-program b{font-size:16px;color:#e4ece1}
+  .empty-program p{max-width:330px;margin:0;font-size:12px;line-height:1.6}
+  .empty-program .secondary-button{margin-top:5px;min-height:42px}
+}
