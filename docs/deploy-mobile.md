@@ -56,7 +56,7 @@ git push --force origin clean-public:main
 
 This is a destructive history rewrite: anyone with an old clone will need to clone the repository again. Keep the private mirror backup in case you need to recover the old development history.
 
-Verify that GitHub shows the new commit as the only commit on `main`, and that no other branches or tags expose the old history. If GitHub shows old commit pages or cached references after the rewrite, keep the repository private and contact GitHub Support before making it public.
+Verify that the `main` history contains only the sanitized snapshot and subsequent privacy-safe documentation commits, and that no other branches or tags expose the old history. If GitHub shows old commit pages or cached references after the rewrite, keep the repository private and contact GitHub Support before making it public.
 
 ## 4. Final privacy review before changing visibility
 
