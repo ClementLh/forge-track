@@ -50,7 +50,7 @@ ForgeTrack is local-first. Workouts, maxes, body measurements, active drafts and
 
 A backup JSON contains personal information and must remain private. Never commit it to GitHub or upload it to the public repository. Data is not automatically synchronized between devices; use the built-in export and restore functions. If you manually attach a report or backup to ChatGPT, that file is shared with ChatGPT in that conversation.
 
-GitHub Pages websites are public. This repository's published `main` branch is a sanitized snapshot with a rewritten single-commit history. Never commit personal training data, local database files or backup JSON to this repository.
+GitHub Pages websites are public. This repository's published `main` branch has a sanitized history that no longer contains the original development commit chain. Never commit personal training data, local database files or backup JSON to this repository.
 
 ## Quality checks
 Automatic CI triggers are disabled to avoid email notifications. A manual validation workflow remains available for dependency audit, strict TypeScript checks, unit tests and a production build. A separate Pages workflow builds and deploys the public app.
