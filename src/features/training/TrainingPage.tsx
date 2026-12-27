@@ -39,8 +39,8 @@ export function TrainingPage(props: TrainingPageProps) {
     <section className="page">
       <div className="eyebrow">ESPACE D'ENTRAÎNEMENT</div>
       <h1>Ta séance</h1>
-      <p>Les répétitions cibles et les charges calculées depuis tes maxs sont préremplies. Tu peux tout adapter pendant la séance.</p>
-      <p className="draft-hint">Brouillon sauvegardé automatiquement sur cet appareil · reprise possible après fermeture.</p>
+      <p>{day.category === "crossfit" ? "Renseigne le contenu du WOD, ton résultat et ton ressenti." : day.category === "rest" ? "Une journée pour récupérer et consulter ton planning." : "Retrouve les exercices prévus, tes séries et tes charges cibles."}</p>
+      <p className="draft-hint">Tes données restent enregistrées localement sur cet appareil.</p>
       {recoveryWarning && <div className={"recovery-warning " + recoveryWarning.kind}><b>{recoveryWarning.message}</b><p>{recoveryWarning.reason}</p></div>}
       <div className="day-picker">
         {programDays.map((item) => <button key={item.id} className={day.id === item.id ? "day-chip selected" : "day-chip"} onClick={() => onChooseDay(item)}>{item.weekday}</button>)}
@@ -94,7 +94,16 @@ export function TrainingPage(props: TrainingPageProps) {
               );
             })}
           </>
-        ) : <div className="empty-wod"><Waves /><b>WOD CrossFit</b><p>Renseigne ton WOD, les mouvements, le résultat et ton ressenti ci-dessous.</p></div>}
+        ) : day.category === "crossfit" ? (
+          <div className="empty-wod"><Waves /><b>Ton WOD du jour</b><p>Ajoute le contenu du WOD, les mouvements, le résultat et ton ressenti dans le formulaire ci-dessous.</p></div>
+        ) : (
+          <div className="empty-program">
+            <Flame size={25} />
+            <b>Aucun exercice dans cette séance</b>
+            <p>Le programme de ce jour n'a pas encore été configuré sur cet appareil. Ajoute tes exercices dans Programme pour préparer ta séance.</p>
+            <button className="secondary-button" onClick={onOpenPlanning}>Configurer ma séance</button>
+          </div>
+        )}
 
         {day.category === "crossfit" && (
           <div className="wod-form">
