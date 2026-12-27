@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 import {
-  Activity, CalendarDays, ChartNoAxesColumnIncreasing, ChevronRight,
+  Activity, CalendarDays, ChartNoAxesColumnIncreasing, ChevronRight, MoreHorizontal,
   Dumbbell, Flame, Home, Trophy, Waves, History, Scale, Download, Upload, ClipboardList, MessageCircle
 } from "lucide-react";
 import { getTodayProgramDay, loadProgram, saveProgram, type TrainingDay } from "./domain/program";
@@ -45,6 +45,7 @@ export default function App() {
   const defaultToday = getTodayProgramDay();
   const today = programDays.find((item) => item.id === defaultToday.id) ?? defaultToday;
   const [tab, setTab] = useState<Tab>("home");
+  const [moreOpen, setMoreOpen] = useState(false);
   const [day, setDay] = useState<TrainingDay>(() => programDays.find((item) => item.id === defaultToday.id) ?? defaultToday);
   const [exercises, setExercises] = useState<LoggedExercise[]>(() => createExercisesForDay(programDays.find((item) => item.id === defaultToday.id) ?? defaultToday));
   const [notes, setNotes] = useState("");
@@ -466,9 +467,17 @@ export default function App() {
       />}
       <footer>FORGETRACK · VERSION 0.5.0 · TES DONNÉES RESTENT SUR TON APPAREIL</footer>
     </main>
-    <nav className="mobile-nav">{nav.map(({ id, label, icon: Icon }) =>
-      <button key={id} className={tab === id ? "mobile-active" : ""} onClick={() => setTab(id)}><Icon size={19}/><span>{label}</span></button>
-    )}</nav>
+    <nav className="mobile-nav">
+      {nav.filter(({ id }) => ["home", "training", "calendar", "planning"].includes(id)).map(({ id, label, icon: Icon }) =>
+        <button key={id} className={tab === id ? "mobile-active" : ""} onClick={() => { setTab(id); setMoreOpen(false); }}><Icon size={21}/><span>{label === "Accueil" ? "Accueil" : label === "Calendrier" ? "Agenda" : label}</span></button>
+      )}
+      <button className={moreOpen || ["progress", "history", "body", "coach"].includes(tab) ? "mobile-active" : ""} aria-expanded={moreOpen} onClick={() => setMoreOpen((open) => !open)}><MoreHorizontal size={21}/><span>Plus</span></button>
+    </nav>
+    {moreOpen && <div className="mobile-more-menu">
+      {nav.filter(({ id }) => ["progress", "history", "body", "coach"].includes(id)).map(({ id, label, icon: Icon }) =>
+        <button key={id} className={tab === id ? "selected" : ""} onClick={() => { setTab(id); setMoreOpen(false); }}><Icon size={18}/>{label}</button>
+      )}
+    </div>}
     <RestTimer
       seconds={restSeconds}
       running={restRunning}
