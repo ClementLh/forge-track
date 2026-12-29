@@ -27,6 +27,7 @@ import { PlanningPage } from "./features/planning/PlanningPage";
 import { CalendarPage } from "./features/calendar/CalendarPage";
 import { NotificationToast } from "./components/NotificationToast";
 import { RestTimer } from "./components/RestTimer";
+import { ReminderCenter } from "./components/ReminderCenter";
 
 type Tab = "home" | "training" | "calendar" | "planning" | "progress" | "history" | "body" | "coach";
 const nav: { id: Tab; label: string; icon: typeof Home }[] = [
@@ -457,6 +458,7 @@ export default function App() {
         <div className="eyebrow">TON ESPACE D'ENTRAÎNEMENT</div>
         <h1>Construis ta progression.</h1>
         <p>La régularité forge les résultats. On avance.</p>
+        <ReminderCenter day={homeDay} workouts={recentWorkouts} onOpenTraining={() => start(homeDay)} onOpenCoach={() => setTab("coach")}/>
         <div className="hero-card">
           <span className="hero-kicker">{hasActiveDraft ? "SÉANCE EN COURS · BROUILLON SAUVEGARDÉ" : "AUJOURD'HUI · " + homeDay.weekday}</span>
           <h2>{homeDay.category === "rest" ? <>Place à la<br/><em>récupération.</em></> : <>{hasActiveDraft ? "Reprends :" : "Ta séance :"}<br/><em>{homeDay.title}.</em></>}</h2>
