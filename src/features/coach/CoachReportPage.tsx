@@ -15,7 +15,7 @@ interface CoachReportPageProps {
 }
 
 export function CoachReportPage({ workouts, maxRecords, bodyMeasurements, program, onApplyProgram }: CoachReportPageProps) {
-  const [days, setDays] = useState("14");
+  const [days, setDays] = useState("7");
   const [copied, setCopied] = useState(false);
   const [proposal, setProposal] = useState<CoachProgramProposal | null>(null);
   const [changes, setChanges] = useState<ProgramDayChange[]>([]);
@@ -99,10 +99,10 @@ export function CoachReportPage({ workouts, maxRecords, bodyMeasurements, progra
     <section className="page">
       <div className="eyebrow">ÉCHANGE AVEC TON COACH</div>
       <h1>Préparer mon bilan</h1>
-      <p>ForgeTrack prépare localement un compte rendu lisible et un JSON structuré. Tu peux les transmettre manuellement dans ta conversation ChatGPT pour obtenir une analyse contextualisée.</p>
+      <p>Le dimanche, ForgeTrack prépare localement un compte rendu des 7 derniers jours et un JSON structuré. Tu peux les transmettre manuellement dans ta conversation ChatGPT pour obtenir une analyse contextualisée.</p>
       <div className="workout-panel coach-panel">
         <div className="coach-controls">
-          <label>PÉRIODE<select value={days} onChange={(event) => setDays(event.target.value)}><option value="7">7 derniers jours</option><option value="14">14 derniers jours</option><option value="30">30 derniers jours</option><option value="60">60 derniers jours</option></select></label>
+          <label>PÉRIODE<select value={days} onChange={(event) => setDays(event.target.value)}><option value="7">7 derniers jours · bilan hebdomadaire</option><option value="14">14 derniers jours</option><option value="30">30 derniers jours</option><option value="60">60 derniers jours</option></select></label>
           <div className="coach-summary-stats"><span><b>{report.summary.sessions}</b> séances</span><span><b>{report.summary.completedSets}</b> séries</span><span><b>{report.summary.crossfitSessions}</b> WOD</span></div>
         </div>
         <div className="section-title"><div className="eyebrow">COMPTE RENDU</div><h2>Résumé à partager</h2></div>
