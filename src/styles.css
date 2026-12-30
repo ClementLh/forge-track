@@ -409,3 +409,24 @@
   .reminder-row > button, .weekly-review > button { width: 100%; justify-content: center; }
   .reminder-due { align-items: flex-start; flex-direction: column; }
 }
+
+
+/* Clear, touch-friendly actions in the strength performance history */
+.max-record-row{grid-template-columns:minmax(90px,1fr) auto auto auto;gap:12px}
+.max-record-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.max-action-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid #3b493c;border-radius:7px;background:#202820;color:#cbd8c8;font:600 10px 'DM Sans';white-space:nowrap;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease}
+.max-action-button svg{flex:0 0 auto}
+.max-action-button.edit{border-color:#46583d;background:#222d20;color:#c8e5a7}
+.max-action-button.delete{border-color:#563b36;background:#2b211f;color:#e3a79a}
+.max-action-button:hover{transform:translateY(-1px)}
+.max-action-button.edit:hover{border-color:#8eaf67;background:#2b3927;color:#e0f4c8}
+.max-action-button.delete:hover{border-color:#a76558;background:#3a2825;color:#ffd0c5}
+.max-action-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:650px){
+ .max-record-row{grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;padding:11px 0}
+ .max-record-row span{grid-column:1;grid-row:1}
+ .max-record-row b{grid-column:1;grid-row:2}
+ .max-record-row strong{grid-column:2;grid-row:1;align-self:center}
+ .max-record-actions{grid-column:1/-1;justify-content:flex-end;padding-top:2px}
+ .max-action-button{min-height:38px;padding:0 12px;font-size:11px}
+}
