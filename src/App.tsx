@@ -13,7 +13,7 @@ import { createExercisesForDay } from "./domain/training-session";
 
 import { loadDashboardData } from "./application/loadDashboardData";
 import { saveWorkoutAndRefreshHistory } from "./application/workoutUseCases";
-import { registerMaxPerformance } from "./application/strengthUseCases";
+import { registerMaxPerformance, reviseMaxPerformance, removeMaxPerformance } from "./application/strengthUseCases";
 import { registerBodyMeasurement } from "./application/bodyMeasurementUseCases";
 import { discardActiveWorkoutDraft, loadActiveWorkoutDraft, persistActiveWorkoutDraft } from "./application/workoutDraftUseCases";
 import { createBackup, restoreBackup } from "./application/backupUseCases";
@@ -92,6 +92,7 @@ export default function App() {
   const [maxReps, setMaxReps] = useState("1");
   const [maxDate, setMaxDate] = useState(new Date().toISOString().slice(0, 10));
   const [maxNote, setMaxNote] = useState("");
+  const [editingMaxId, setEditingMaxId] = useState<string | null>(null);
   const [recentWorkouts, setRecentWorkouts] = useState<StoredWorkout[]>([]);
 
   useEffect(() => {
@@ -403,22 +404,62 @@ export default function App() {
       notify(isWeightliftingMovement(maxExerciseId) ? "Pour l’haltérophilie, saisis une performance de 1 à 3 répétitions afin de garder une estimation pertinente." : "Vérifie la charge et le nombre de répétitions (1 à 30).", "error");
       return;
     }
-    const record: MaxRecord = createMaxRecord(
-      movement, load, reps, new Date(maxDate + "T12:00:00").toISOString(), maxNote.trim()
-    );
+    const existing = editingMaxId ? maxes.find((item) => item.id === editingMaxId) : undefined;
+    const created = createMaxRecord(movement, load, reps, new Date(maxDate + "T12:00:00").toISOString(), maxNote.trim());
+    const record: MaxRecord = existing
+      ? { ...created, id: existing.id, source: existing.source }
+      : created;
     setSavingMax(true);
     try {
-      await registerMaxPerformance(record);
-      const next = [...maxes, record].sort((a, b) => a.recordedAt.localeCompare(b.recordedAt));
+      if (existing) await reviseMaxPerformance(record);
+      else await registerMaxPerformance(record);
+      const next = [...maxes.filter((item) => item.id !== record.id), record].sort((a, b) => a.recordedAt.localeCompare(b.recordedAt));
       setMaxes(next);
       if (tab !== "training" && day.category === "strength") setExercises(createExercisesForDay(day, next));
       setMaxNote("");
-      notify("Performance maximale enregistrée.", "success");
+      setEditingMaxId(null);
+      notify(existing ? "Performance corrigée." : "Performance maximale enregistrée.", "success");
     } catch {
       notify("Impossible d'enregistrer cette performance.", "error");
     } finally {
       setSavingMax(false);
     }
+  };
+
+  const editMax = (record: MaxRecord): void => {
+    setMaxExerciseId(record.exerciseId);
+    setMaxLoad(String(record.loadKg));
+    setMaxReps(String(record.reps));
+    setMaxDate(record.recordedAt.slice(0, 10));
+    setMaxNote(record.note);
+    setEditingMaxId(record.id);
+    setTab("progress");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const deleteMax = async (record: MaxRecord): Promise<void> => {
+    if (!window.confirm("Supprimer définitivement cette performance ? Cette action est irréversible.")) return;
+    try {
+      await removeMaxPerformance(record.id);
+      const next = maxes.filter((item) => item.id !== record.id);
+      setMaxes(next);
+      if (tab !== "training" && day.category === "strength") setExercises(createExercisesForDay(day, next));
+      if (editingMaxId === record.id) {
+        setEditingMaxId(null);
+        setMaxNote("");
+      }
+      notify("Performance supprimée.", "success");
+    } catch {
+      notify("Impossible de supprimer cette performance.", "error");
+    }
+  };
+
+  const cancelEditMax = (): void => {
+    setEditingMaxId(null);
+    setMaxLoad("100");
+    setMaxReps("1");
+    setMaxDate(new Date().toISOString().slice(0, 10));
+    setMaxNote("");
   };
 
   const homeDay = hasActiveDraft ? day : today;
