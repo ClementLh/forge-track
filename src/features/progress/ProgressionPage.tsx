@@ -1,4 +1,4 @@
-import { ChartNoAxesColumnIncreasing, Save, TrendingUp } from "lucide-react";
+import { ChartNoAxesColumnIncreasing, Save, TrendingUp, Pencil, Trash2, X } from "lucide-react";
 import type { MaxRecord } from "../../data/database";
 import { isWeightliftingMovement, type MovementOption } from "../../config/movements";
 import { formatRecordDate } from "../../domain/strength";
@@ -18,12 +18,17 @@ interface ProgressionPageProps {
   onDateChange: (value: string) => void;
   onNoteChange: (value: string) => void;
   onSave: () => void;
+  editingRecordId: string | null;
+  onEditRecord: (record: MaxRecord) => void;
+  onDeleteRecord: (record: MaxRecord) => void;
+  onCancelEdit: () => void;
 }
 
 export function ProgressionPage(props: ProgressionPageProps) {
   const {
     maxes, movementOptions, selectedExerciseId, load, reps, date, note, saving,
-    onExerciseChange, onLoadChange, onRepsChange, onDateChange, onNoteChange, onSave
+    onExerciseChange, onLoadChange, onRepsChange, onDateChange, onNoteChange, onSave,
+    editingRecordId, onEditRecord, onDeleteRecord, onCancelEdit
   } = props;
 
   const groupedMaxes = movementOptions
@@ -42,7 +47,7 @@ export function ProgressionPage(props: ProgressionPageProps) {
       <h1>Ta progression</h1>
       <p>Enregistre tes performances de référence pour suivre l'évolution de ta force et calculer les charges cibles de tes séances.</p>
       <div className="workout-panel max-entry-panel">
-        <div className="max-panel-title"><div><div className="eyebrow">SUIVI DE LA FORCE</div><h2>Ajouter un max</h2><p className="max-category-label">Force athlétique · haltérophilie · mouvements accessoires</p></div><TrendingUp size={24} /></div>
+        <div className="max-panel-title"><div><div className="eyebrow">SUIVI DE LA FORCE</div><h2>{editingRecordId ? "Corriger une performance" : "Ajouter un max"}</h2><p className="max-category-label">Force athlétique · haltérophilie · mouvements accessoires</p></div><TrendingUp size={24} /></div>
         <div className="max-form-grid">
           <label>MOUVEMENT<select value={selectedExerciseId} onChange={(event) => onExerciseChange(event.target.value)}>{movementOptions.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
           <label>CHARGE (KG)<input type="number" min="0.5" step="0.5" value={load} onChange={(event) => onLoadChange(event.target.value)} /></label>
@@ -51,7 +56,7 @@ export function ProgressionPage(props: ProgressionPageProps) {
         </div>
         <label className="max-note-label">NOTE (FACULTATIF)<input value={note} onChange={(event) => onNoteChange(event.target.value)} placeholder="Ex. tentative validée, RPE 10…" /></label>
         <p className="max-explainer">Tu peux saisir un vrai 1RM ou une série de référence. L’application estime le 1RM avec Epley. Pour les mouvements d’haltérophilie, limite la référence à 1–3 répétitions : la qualité technique prime et l’estimation reste indicative. Pour les haltères, saisis la charge par haltère.</p>
-        <button className="primary-button" disabled={saving} onClick={onSave}>{saving ? <><span className="spinner" />Enregistrement…</> : <><Save size={16} />Enregistrer cette performance</>}</button>
+        <div className="max-form-actions"><button className="primary-button" disabled={saving} onClick={onSave}>{saving ? <><span className="spinner" />Enregistrement…</> : <><Save size={16} />{editingRecordId ? "Enregistrer la correction" : "Enregistrer cette performance"}</>}</button>{editingRecordId && <button className="secondary-button" disabled={saving} onClick={onCancelEdit}><X size={16}/>Annuler</button>}</div>
       </div>
       <div className="section-title"><div className="eyebrow">HISTORIQUE</div><h2>Évolution de tes maxs</h2></div>
       {groupedMaxes.length === 0 ? (
@@ -77,7 +82,7 @@ export function ProgressionPage(props: ProgressionPageProps) {
                     return x + "," + y;
                   }).join(" ")} /> : <circle cx="150" cy="23" r="4" />}
                 </svg>
-                <div className="max-records">{movement.records.slice().reverse().map((record) => <div className="max-record-row" key={record.id}><span>{formatRecordDate(record)}</span><b>{record.loadKg} kg × {record.reps}</b><strong>{record.estimated1RM.toFixed(1)} kg</strong></div>)}</div>
+                <div className="max-records">{movement.records.slice().reverse().map((record) => <div className="max-record-row" key={record.id}><span>{formatRecordDate(record)}</span><b>{record.loadKg} kg × {record.reps}</b><strong>{record.estimated1RM.toFixed(1)} kg</strong><div className="max-record-actions"><button type="button" className="icon-action" aria-label={"Modifier la performance du " + formatRecordDate(record)} onClick={() => onEditRecord(record)}><Pencil size={15}/></button><button type="button" className="icon-action danger" aria-label={"Supprimer la performance du " + formatRecordDate(record)} onClick={() => onDeleteRecord(record)}><Trash2 size={15}/></button></div></div>)}</div>
               </article>
             );
           })}
