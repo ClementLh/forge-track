@@ -575,6 +575,10 @@ export default function App() {
         onDateChange={setMaxDate}
         onNoteChange={setMaxNote}
         onSave={saveMax}
+        editingRecordId={editingMaxId}
+        onEditRecord={editMax}
+        onDeleteRecord={(record) => void deleteMax(record)}
+        onCancelEdit={cancelEditMax}
       />}
       {(notice || loadingData || saving || savingMax || savingBody) && <NotificationToast
         kind={notice ? noticeKind : "info"}
