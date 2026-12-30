@@ -8,3 +8,11 @@ export async function seedBaselineMaxRecords(): Promise<MaxRecord[]> {
 export async function saveMaxRecord(record: MaxRecord): Promise<void> {
   await database.maxRecords.add(record);
 }
+
+export async function updateMaxRecord(record: MaxRecord): Promise<void> {
+  await database.maxRecords.put(record);
+}
+
+export async function deleteMaxRecord(id: string): Promise<void> {
+  await database.maxRecords.delete(id);
+}
